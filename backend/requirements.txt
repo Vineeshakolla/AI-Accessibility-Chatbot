@@ -1,0 +1,23 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.1
+google-genai>=1.0.0
+groq>=0.15.0  # Retained for Whisper Speech-to-Text only
+pillow>=11.0.0
+pypdf>=5.0.0
+motor>=3.6.0
+pymongo>=4.9.0
+gTTS>=2.5.3
+prometheus-client>=0.21.0
+httpx>=0.27.0
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+numpy>=2.0.0
+# Optional local ML / OCR / Vector search (install when Python wheel is available for your platform):
+# easyocr>=1.7.2
+# sentence-transformers>=3.3.0
+# faiss-cpu>=1.9.0
+# langfuse>=2.50.0

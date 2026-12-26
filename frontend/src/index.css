@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  --vm-navy: #0f2347;
+  --vm-navy-dark: #091730;
+  --vm-teal: #0d9488;
+  --vm-teal-light: #14b8a6;
+}
+
+/* Adjustable accessibility text sizes */
+html[data-text-size="small"] {
+  font-size: 14px;
+}
+html[data-text-size="medium"] {
+  font-size: 16px;
+}
+html[data-text-size="large"] {
+  font-size: 19px;
+}
+html[data-text-size="xlarge"] {
+  font-size: 22px;
+}
+
+/* Adjustable text spacing */
+html[data-text-spacing="wide"] body {
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  line-height: 1.8;
+}
+
+/* High contrast mode */
+html[data-high-contrast="true"] body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-high-contrast="true"] .vm-card {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+  border: 2px solid #facc15 !important;
+  box-shadow: none !important;
+}
+
+html[data-high-contrast="true"] .vm-muted {
+  color: #e2e8f0 !important;
+}
+
+html[data-high-contrast="true"] .vm-input {
+  background-color: #111827 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Clear accessible focus indicators */
+*:focus-visible {
+  outline: 3px solid #14b8a6;
+  outline-offset: 2px;
+}
+
+/* Prevent horizontal overflow without creating an unintended vertical scroll container */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Desktop/Tablet fixed sidebar + independent main content scroll */
+@media (min-width: 768px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .vm-app-shell {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .vm-sidebar {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+
+/* Responsive safety rules shared by every page. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+/* Flex and grid children must be allowed to shrink on narrow screens. */
+main,
+section,
+article,
+.vm-card,
+[class~="grid"],
+[class~="flex"] {
+  min-width: 0;
+}
+
+.vm-card,
+[role="alert"],
+[role="status"] {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  #main-content {
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+    padding-top: 1rem;
+  }
+
+  .vm-card {
+    border-radius: 1rem;
+  }
+
+  /* Keep long provider error strings from widening the viewport. */
+  pre,
+  code,
+  [role="alert"] p,
+  [role="status"] p {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
